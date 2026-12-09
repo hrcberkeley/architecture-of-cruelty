@@ -898,6 +898,21 @@ footer b{color:var(--ink-soft);font-weight:600}
   .rail button::before{transition:none}
 }
 </style>
+<script>
+  // GoatCounter: count hash views (#...) as separate pages
+  (function () {
+    function path() { return location.pathname + location.hash; }
+    var last = path(); // initial view is counted by count.js on load
+    window.goatcounter = { path: path };
+    window.addEventListener("hashchange", function () {
+      var p = path();
+      if (p === last || !window.goatcounter.count) return; // skip same-view re-renders
+      last = p;
+      window.goatcounter.count();
+    });
+  })();
+</script>
+<script data-goatcounter="https://cruelty.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
